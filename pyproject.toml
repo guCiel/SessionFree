@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sessionfree"
+version = "0.1.0"
+description = "Session history sharing across AI coding agents (hermes / dsh / codex / pi / openclaw / claude-code)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+zstd = ["zstandard>=0.22"]
+
+[project.scripts]
+sfree = "sessionfree.cli:main"
+
+[tool.setuptools]
+packages = [
+    "sessionfree",
+    "sessionfree.readers",
+    "sessionfree.writers",
+    "sessionfree.distill",
+]
